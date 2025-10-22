@@ -1,0 +1,9 @@
+import { createTool } from "@mastra/core/tools";
+import { z } from "zod";
+
+export const ping = createTool({
+  name: "ping",
+  description: "Returns pong",
+  inputSchema: z.object({ msg: z.string().default("hello") }),
+  execute: async ({ msg }) => ({ reply: `pong: ${msg}` }),
+});
